@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            padding: 8px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        #results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sentence Analyzer</h1>
+    <p>Enter a sentence ending with a period:</p>
+    <input type="text" id="sentence" placeholder="Type your sentence here...">
+    <br>
+    <button onclick="analyzeSentence()">Analyze</button>
+
+    <div id="results"></div>
+
+    <script>
+        function analyzeSentence() {
+            const sentenceInput = document.getElementById("sentence").value;
+            const resultsDiv = document.getElementById("results");
+
+            let length = 0;
+            let words = 0;
+            let vowels = 0;
+
+            if (sentenceInput.length === 0 || sentenceInput[sentenceInput.length - 1] !== '.') {
+                resultsDiv.innerHTML = "<p style='color:red;'>Please enter a sentence ending with a period.</p>";
+                return;
+            }
+
+            // Process each character except the last period
+            for (let i = 0; i < sentenceInput.length - 1; i++) {
+                const c = sentenceInput[i];
+                length++;
+
+                if (c === ' ') {
+                    words++;
+                }
+
+                if ("aeiouAEIOU".includes(c)) {
+                    vowels++;
+                }
+            }
+
+            // Count the last word
+            words += 1;
+
+            resultsDiv.innerHTML = `
+                <p>Length of sentence: ${length}</p>
+                <p>Number of words: ${words}</p>
+                <p>Number of vowels: ${vowels}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
